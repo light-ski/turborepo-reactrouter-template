@@ -11,7 +11,7 @@
     "rootDirs": [".", "./.react-router/types"],
     "types": ["@react-router/node", "vite/client"],
 
-    // Remix takes care of building everything in `remix build`.
+    // React Router takes care of building everything in the build step.
     "noEmit": true
   },
   "extends": "@lightski/tsconfig/base.json",

@@ -1,7 +1,7 @@
 {
-  "name": "@lightski/turborepo-remix-template",
+  "name": "@lightski/turborepo-reactrouter-template",
   "version": "1.0.0",
-  "description": "Turborepo, Remix, Bolt (Slack), and Drizzle ORM Monorepo Template for new projects that want to make use of these technologies. To use this template, clone the repo and replace all instances of `lightski` with your app name.",
+  "description": "Turborepo, React Router, Bolt (Slack), and Drizzle ORM Monorepo Template for new projects that want to make use of these technologies. To use this template, clone the repo and replace all instances of `lightski` with your app name.",
   "main": "index.js",
   "packageManager": "npm@10.9.2",
   "scripts": {

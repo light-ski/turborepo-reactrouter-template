@@ -15,12 +15,12 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "drizzle-orm": "^0.28.5",
-    "postgres": "^3.3.5"
+    "drizzle-orm": "^0.44.4",
+    "postgres": "^3.4.7"
   },
   "devDependencies": {
     "@lightski/eslint-config": "*",
     "@lightski/tsconfig": "*",
-    "drizzle-kit": "^0.19.13"
+    "drizzle-kit": "^0.31.4"
   }
 }

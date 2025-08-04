@@ -1,13 +1,13 @@
-# Turborepo, Remix, Drizzle ORM, Bolt (Slack) Monorepo Template
+# Turborepo, React Router, Drizzle ORM, Bolt (Slack) Monorepo Template
 
-This is a template of a monorepo that runs a Remix app and a Slack (Bolt JS) app, sharing internal packages (including Drizzle ORM), all managed by Turborepo, all in Typescript. I ran into some issues setting this up for Lightski, so I'm open-sourcing this template for others that want to run a similar setup. This template provides the following:
+This is a template of a monorepo that runs a React Router app and a Slack (Bolt JS) app, sharing internal packages (including Drizzle ORM), all managed by Turborepo, all in Typescript. I ran into some issues setting this up for Lightski, so I'm open-sourcing this template for others that want to run a similar setup. This template provides the following:
 
-1. A Remix app managed by Turborepo, importing internal packages, using Typescript and Tailwind, with watch paths and packages properly transpiled
+1. A React Router app managed by Turborepo, importing internal packages, using Typescript and Tailwind, with watch paths and packages properly transpiled
 1. A Slack ([Bolt JS](https://slack.dev/bolt-js/tutorial/getting-started)) app managed by Turborepo, importing internal packages
 1. Internal packages in a ES Module and Typescript format instead of CJS, ensuring that stack traces surfaced in these internal packages as they're used in the apps appear with proper line numbers tying them back to the Typescript files (not the compiled Javascript ones). This is not a feature that exists in the official Turborepo examples that provides a significant ergonomic improvement
-1. A Drizzle ORM internal package that's properly compiled and loaded in the Remix app.
+1. A Drizzle ORM internal package that's properly compiled and loaded in the React Router app.
 1. Shared ESLint and TSConfig files across all packages
-1. Deployment instructions for both the Remix and Bolt JS apps on [Fly](fly.io), since the default instructions didn't work out-of-the-box
+1. Deployment instructions for both the React Router and Bolt JS apps on [Fly](fly.io), since the default instructions didn't work out-of-the-box
 1. Prettier setup across the entire repo
 1. Typescript/formatting checks using [lint-staged](https://github.com/okonet/lint-staged) and [husky](https://github.com/typicode/husky) on every commit
 1. Pre-set `DIRECT_URL` in addition to `DATABASE_URL` for DB connection pooling (implemented how Supabase recommends you implement it, though you might not need it for Drizzle ORM)
@@ -21,7 +21,7 @@ Turborepo also offers other helpful [examples](https://turbo.build/repo/docs/get
 1. Install stuff and set environment variables
 
 ```sh
-cp apps/remix/.env.dev apps/remix/.env
+cp apps/react-router/.env.dev apps/react-router/.env
 cp apps/bolt/.env.dev apps/bolt/.env
 # Needs to be installed globally, since installing turbo locally also
 # tries to include it in our Dockerfile, which causes an error.
@@ -47,17 +47,17 @@ npx turbo db:migrate:dev db:generate
 npm run dev
 
 # Run individual apps
-npm run dev --workspace={@lightski/remix, @lightski/bolt, ...}
+npm run dev --workspace={@lightski/react-router, @lightski/bolt, ...}
 ```
 
-If you want to add a new internal package, follow the [Turborepo steps](https://turbo.build/repo/docs/handbook/sharing-code/internal-packages) to do so. Make sure to add the package name to `apps/remix/remix.config.js` as well to properly transpile them.
+If you want to add a new internal package, follow the [Turborepo steps](https://turbo.build/repo/docs/handbook/sharing-code/internal-packages) to do so. Make sure to add the package name to `apps/react-router/react-router.config.js` as well to properly transpile them.
 
 ### Routine tips
 
 Turborepo enforces certain ways to install packages, even for routine tasks. When installing a package, make sure to go to the root `lightski` directory, and run:
 
 ```sh
-npm install PACKAGE_NAME --workspace={@lightski/remix, @lightski/bolt, @lightski/database, ...}
+npm install PACKAGE_NAME --workspace={@lightski/react-router, @lightski/bolt, @lightski/database, ...}
 ```
 
 If you run into any issues around package versions, use [manypkg](https://www.npmjs.com/package/@manypkg/cli) to fix them:
@@ -133,9 +133,9 @@ This template includes instructions on how to deploy the apps to [Fly](fly.io).
 Follow the instructions to get set up with Fly.io [here](https://fly.io/docs/hands-on/install-fly/).
 Here's the things we had to do to get it running on the very first deploy.
 
-1. Set up a custom Dockerfile to support both Turborepo and Remix
-1. Ensure that the `apps/remix/fly.toml` file routed the right external ports (80, 443) to the right internal ones (8080)
-1. Ensure the exposed Remix host and port were 0.0.0.0 and 8080, respectively
+1. Set up a custom Dockerfile to support both Turborepo andReact Router
+1. Ensure that the `apps/react-router/fly.toml` file routed the right external ports (80, 443) to the right internal ones (8080)
+1. Ensure the exposed React Router host and port were 0.0.0.0 and 8080, respectively
 1. Ensure that you replace the app name in both `fly.toml` files
 1. Set up production secrets
 1. Set up a Fly.io IPv4 Address (if there isn't one already) `fly ips allocate-v4 --shared --app APP_NAME`
@@ -151,8 +151,8 @@ Run deployment from the root directory with the following commands. They need to
 # Deploy API server
 fly deploy --config ./apps/bolt/fly.toml --dockerfile Dockerfile.apps.api
 
-# Deploy Remix app
-fly deploy --config ./apps/remix/fly.toml --dockerfile Dockerfile.apps.remix
+# Deploy React Router app
+fly deploy --config ./apps/react-router/fly.toml --dockerfile Dockerfile.apps.react-router
 ```
 
 ### Tips and tricks
