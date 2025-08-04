@@ -1,8 +1,4 @@
 /** @type {import('eslint').Linter.Config} */
 module.exports = {
-  extends: [
-    "@remix-run/eslint-config",
-    "@remix-run/eslint-config/node",
-    "@lightski/eslint-config",
-  ],
+  extends: ["@lightski/eslint-config"],
 };

@@ -1,8 +1,8 @@
-import { LoaderArgs, json } from "@remix-run/node";
+import type { Route } from "./+types/_index.ts";
 
-export async function loader({ request }: LoaderArgs) {
+export async function loader({ request }: Route.LoaderArgs) {
   return null;
 }
-export default function Index() {
-  return <div className="relative isolate overflow-hidden bg-white ">Hello World!</div>;
+export default function Index({}: Route.ComponentProps) {
+  return <div className="relative isolate overflow-hidden bg-white">Hello World!</div>;
 }

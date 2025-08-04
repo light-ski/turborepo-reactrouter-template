@@ -33,5 +33,5 @@ yarn-error.log*
 
 .vscode
 
-# Remix
+# React Router
 /apps/web/.cache
