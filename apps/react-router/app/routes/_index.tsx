@@ -1,4 +1,4 @@
-import type { Route } from "./+types/_index.ts";
+import type { Route } from "./+types/_index.js";
 
 export async function loader({ request }: Route.LoaderArgs) {
   return null;
