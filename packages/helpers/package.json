@@ -7,21 +7,16 @@
   "source": "./src/index.ts",
   "scripts": {
     "clean": "rm -rf ./dist ./node_modules",
-    "test": "echo \"Error: no test specified\" && exit 1",
     "typecheck": "tsc --noEmit"
   },
   "author": "",
   "dependencies": {
     "@lightski/constants": "*",
     "@lightski/database": "*",
-    "lodash": "^4.17.21",
-    "typescript": "^5.0.4"
+    "lodash": "^4.17.21"
   },
   "devDependencies": {
     "@lightski/eslint-config": "*",
-    "@lightski/tsconfig": "*",
-    "@typescript/lib-dom": "npm:@types/web@^0.0.99",
-    "eslint": "^8.28.0",
-    "ts-node": "^10.9.1"
+    "@lightski/tsconfig": "*"
   }
 }

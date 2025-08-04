@@ -1,16 +1,13 @@
 # base node image
 FROM node:bullseye-slim as base
 
-# Install openssl for Prisma
-RUN apt-get update && apt-get install -y openssl
-
 # == Builder
 FROM base as builder
 RUN mkdir /app
 WORKDIR /app
 RUN npm install -g turbo
 COPY . .
-RUN turbo prune --scope=@lightski/remix --docker
+RUN turbo prune --scope=@lightski/react-router --docker
 
 # == Installer
 FROM base as installer
@@ -24,7 +21,7 @@ RUN npm clean-install
 # Build the project
 COPY --from=builder /app/out/full/ .
 COPY turbo.json turbo.json
-RUN npx turbo run build --filter=@lightski/remix
+RUN npx turbo run build --filter=@lightski/react-router
 
 # == Runner
 FROM base as runner
@@ -39,7 +36,7 @@ COPY --from=installer --chown=remix:nodejs /app/ ./
 
 WORKDIR /app
 
-CMD ["npm", "run", "start", "--workspace=@lightski/remix"]
+CMD ["npm", "run", "start", "--workspace=@lightski/react-router"]
 
 
 ## Below is the default Dockerfile created when you deploy an app to Fly.io

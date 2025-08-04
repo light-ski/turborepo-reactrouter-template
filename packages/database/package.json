@@ -21,10 +21,6 @@
   "devDependencies": {
     "@lightski/eslint-config": "*",
     "@lightski/tsconfig": "*",
-    "@types/node": "^18.11.9",
-    "drizzle-kit": "^0.19.13",
-    "eslint": "^8.28.0",
-    "ts-node": "^10.9.1",
-    "typescript": "^5.0.4"
+    "drizzle-kit": "^0.19.13"
   }
 }

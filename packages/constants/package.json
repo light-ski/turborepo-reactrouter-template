@@ -7,17 +7,11 @@
   "source": "./src/index.ts",
   "scripts": {
     "clean": "rm -rf ./dist ./node_modules",
-    "test": "echo \"Error: no test specified\" && exit 1",
     "typecheck": "tsc --noEmit"
   },
   "author": "",
-  "dependencies": {
-    "typescript": "^5.0.4"
-  },
+  "dependencies": {},
   "devDependencies": {
-    "@lightski/eslint-config": "*",
-    "@lightski/tsconfig": "*",
-    "eslint": "^8.28.0",
-    "ts-node": "^10.9.1"
+    "@lightski/tsconfig": "*"
   }
 }
