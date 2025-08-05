@@ -1,5 +1,3 @@
-export * from "./schema/users";
+export * from "./schema";
 
-// import { users } from './schema'
-
-// const allUsers = await db.select().from(users);
+export * from "./configs/drizzle";

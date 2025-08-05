@@ -10,8 +10,10 @@
     "inlineSources": false,
     "isolatedModules": true,
     "lib": ["ES2023"],
-    "module": "nodenext",
-    "moduleResolution": "nodenext",
+    "module": "esnext",
+    // Allows lack of file extensions in relative imports. ReactRouter bundles everything
+    // for us so this is safe.
+    "moduleResolution": "bundler",
     "noUnusedLocals": false,
     "noUnusedParameters": false,
     "preserveWatchOutput": true,
