@@ -12,13 +12,7 @@
     "db:generate": {
       "cache": false
     },
-    "db:push": {
-      "cache": false
-    },
-    "db:drop": {
-      "cache": false
-    },
-    "db:up": {
+    "db:migrate": {
       "cache": false
     },
     "deploy": {

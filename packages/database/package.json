@@ -7,11 +7,11 @@
   "source": "./src/index.ts",
   "scripts": {
     "clean": "rm -rf ./dist ./node_modules",
-    "db:check": "drizzle-kit check:pg",
+    "lint": "eslint \"src/**/*.ts*\"",
+    "db:check": "drizzle-kit check",
     "db:drop": "drizzle-kit drop",
-    "db:generate": "drizzle-kit generate:pg",
-    "db:push": "drizzle-kit push:pg",
-    "lint": "eslint \"src/**/*.ts\"",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx bin/migrate.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
