@@ -12,6 +12,7 @@ dotenv.config({
   // Use `~/apps/react-router/.env`
   path: path.join(
     __dirname,
+    "..", // ~/packages/database
     "..", // ~/packages
     "..", // ~/
     "apps", // ~/apps
